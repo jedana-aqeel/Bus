@@ -104,5 +104,16 @@ public boolean updateReservationStatus(int reservationID, String status) {
     reservation.cancelReservation();
     return true;
 }
+        // Browse Available Trips
+        public List<Trip> fetchAvailableTrips() {
+            List<Trip> availableTrips = new ArrayList<>();
 
+            for (Trip trip : trips) {
+                if ("Available".equals(trip.getStatus())) {
+                    availableTrips.add(trip);
+                }
+            }
+
+            return availableTrips;
+        }
 }

@@ -26,4 +26,12 @@ public class TripHandler {
         System.out.println("Trip cancellation confirmed.");
         return true;
     }   
+    public List<Trip> getAvailableTrips() {
+        return databaseHandler.fetchAvailableTrips();
+    }
+
+    public Trip getTripDetails(int tripID) {
+        return databaseHandler.fetchTripDetails(tripID);
+    }
+
 }
