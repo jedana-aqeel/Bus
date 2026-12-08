@@ -84,4 +84,25 @@ public class DatabaseHandler {
     public List<Reservation> getReservations() {
         return reservations;
     }
+   
+public Reservation findReservationByID(int reservationID) {
+    for (Reservation reservation : reservations) {
+        if (reservation.getReservationID() == reservationID) {
+            return reservation;
+        }
+    }
+    return null;
+}
+
+public boolean updateReservationStatus(int reservationID, String status) {
+    Reservation reservation = findReservationByID(reservationID);
+
+    if (reservation == null) {
+        return false;
+    }
+
+    reservation.cancelReservation();
+    return true;
+}
+
 }
