@@ -40,7 +40,29 @@ public class Main {
         // Reserve a trip
 
         reservationHandler.reserveTrip(1001, 101);
-        
+        // Test Cancel Reservation
+System.out.println("\n===== CANCEL RESERVATION =====");
+
+int reservationID = databaseHandler.getReservations()
+        .get(0).getReservationID();
+
+System.out.println("Reservation ID: " + reservationID);
+
+boolean cancellationResult =
+        reservationHandler.cancelReservation(
+                reservationID,
+                1001,
+                LocalDateTime.now()
+        );
+
+System.out.println("Cancellation successful: "
+        + cancellationResult);
+
+System.out.println("Reservation Status: "
+        + databaseHandler.getReservations()
+                .get(0).getStatus());
+
+System.out.println("Trip Status: " + trip.getStatus());
         // Display and save reservation details
         try (PrintWriter writer = new PrintWriter("reservations.txt")) {
             for (Reservation r : databaseHandler.getReservations()) {

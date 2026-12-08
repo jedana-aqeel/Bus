@@ -4,7 +4,7 @@
  */
 package com.bustransportation;
 
-
+import java.time.Duration;
 import java.time.LocalDateTime;
 
 public class ReservationHandler {
@@ -53,4 +53,44 @@ public class ReservationHandler {
         System.out.println("Reservation successful.");
         return true;
     }
+    public boolean cancelReservation(int reservationID, int studentID) {
+    return cancelReservation(reservationID, studentID, LocalDateTime.now());
+}
+
+public boolean cancelReservation(int reservationID, int studentID,
+                                 LocalDateTime now) {
+
+    for (Reservation reservation : databaseHandler.getReservations()) {
+
+        if (reservation.getReservationID() == reservationID) {
+
+            // Check reservation ownership
+            if (reservation.getStudent().getStudentID() != studentID) {
+                return false;
+            }
+
+            // Check reservation status
+            if (!"Active".equalsIgnoreCase(reservation.getStatus())) {
+                return false;
+            }
+
+            // Check departure time
+            LocalDateTime leaveTime = reservation.getTrip().getLeaveTime();
+
+            long minutesRemaining =
+                    Duration.between(now, leaveTime).toMinutes();
+
+            if (minutesRemaining < 120) {
+                return false;
+            }
+
+            // Cancel only this reservation
+            reservation.cancelReservation();
+
+            return true;
+        }
+    }
+
+    return false;
+}
 }
