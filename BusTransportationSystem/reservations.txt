@@ -2,5 +2,5 @@ Reservation ID: 1
 Student ID: 1001
 Student Name: Sara
 Trip ID: 101
-Reservation Date: 2026-12-09T00:08:47.619851600
+Reservation Date: 2026-12-09T18:52:45.854230300
 Status: Cancelled
