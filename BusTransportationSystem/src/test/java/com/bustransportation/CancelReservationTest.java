@@ -39,24 +39,22 @@ public class CancelReservationTest {
         databaseHandler.addStudent(student);
     }
 
-    private Reservation createReservation(
-            int tripID, LocalDateTime departure) {
+   private Reservation createReservation(
+int tripID, LocalDateTime departure) {
 
-        Trip trip = new Trip(
-                tripID,
-                departure,
-                departure.plusHours(1),
-                "Morning",
-                "Available",
-                "BUS" + tripID);
+Trip trip = new Trip(
+tripID,
+departure,
+departure.plusHours(1),
+"Morning",
+"Available",
+"BUS" + tripID);
 
-        databaseHandler.addTrip(trip);
+databaseHandler.addTrip(trip);
 
-        assertTrue(reservationHandler.reserveTrip(
-                1001, tripID, now));
+return databaseHandler.saveReservation(student, trip, now);
+}
 
-        return databaseHandler.getReservations().get(0);
-    }
 
     @Test
     public void testSuccessfulCancellation() {

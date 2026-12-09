@@ -58,39 +58,40 @@ public class ReservationHandler {
 }
 
 public boolean cancelReservation(int reservationID, int studentID,
-                                 LocalDateTime now) {
+LocalDateTime now) {
+for (Reservation reservation : databaseHandler.getReservations()) {
 
-    for (Reservation reservation : databaseHandler.getReservations()) {
+if (reservation.getReservationID() == reservationID) {
 
-        if (reservation.getReservationID() == reservationID) {
-
-            // Check reservation ownership
-            if (reservation.getStudent().getStudentID() != studentID) {
-                return false;
-            }
-
-            // Check reservation status
-            if (!"Active".equalsIgnoreCase(reservation.getStatus())) {
-                return false;
-            }
-
-            // Check departure time
-            LocalDateTime leaveTime = reservation.getTrip().getLeaveTime();
-
-            long minutesRemaining =
-                    Duration.between(now, leaveTime).toMinutes();
-
-            if (minutesRemaining < 120) {
-                return false;
-            }
-
-            // Cancel only this reservation
-            reservation.cancelReservation();
-
-            return true;
-        }
-    }
-
-    return false;
+if (reservation.getStudent().getStudentID() != studentID) {
+System.out.println("Student is not authorized to cancel this reservation.");
+return false;
 }
+
+if (!"Active".equalsIgnoreCase(reservation.getStatus())) {
+System.out.println("Reservation is already cancelled.");
+return false;
+}
+
+LocalDateTime leaveTime = reservation.getTrip().getLeaveTime();
+
+long minutesRemaining =
+Duration.between(now, leaveTime).toMinutes();
+
+if (minutesRemaining < 120) {
+System.out.println("Reservation cannot be cancelled less than two hours before departure.");
+return false;
+}
+
+reservation.cancelReservation();
+
+System.out.println("Reservation cancellation confirmed.");
+return true;
+}
+}
+
+System.out.println("Reservation not found.");
+return false;
+}
+
 }
