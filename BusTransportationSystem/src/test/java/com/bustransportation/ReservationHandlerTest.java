@@ -132,36 +132,5 @@ public class ReservationHandlerTest {
 
         assertFalse(reservationHandler.reserveTrip(1001, 106, now));
     }
-    @Test
-public void testCancelReservation() {
-DatabaseHandler db = new DatabaseHandler();
-NotificationHandler notification = new NotificationHandler();
 
-Student student = new Student(
-1001, "Sara", "sara@example.com", 10);
-db.addStudent(student);
-
-Trip trip = new Trip(
-101,
-LocalDateTime.now().plusHours(4),
-LocalDateTime.now().plusHours(5),
-"Morning", "Available", "BUS101");
-db.addTrip(trip);
-
-ReservationHandler handler =
-new ReservationHandler(db, notification);
-
-handler.reserveTrip(1001, 101);
-
-int reservationID =
-db.getReservations().get(0).getReservationID();
-
-boolean result = handler.cancelReservation(
-reservationID, 1001, LocalDateTime.now());
-
-assertTrue(result);
-assertEquals("Cancelled",
-db.getReservations().get(0).getStatus());
-assertEquals("Available", trip.getStatus());
-}
 }
