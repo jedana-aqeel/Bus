@@ -41,6 +41,10 @@ public class Main {
 
         reservationHandler.reserveTrip(1001, 101);
         // Test Cancel Reservation
+
+System.out.println("Reservation Status: "
+        + databaseHandler.getReservations()
+                .get(0).getStatus());
 System.out.println("\n===== CANCEL RESERVATION =====");
 
 int reservationID = databaseHandler.getReservations()
@@ -57,10 +61,6 @@ boolean cancellationResult =
 
 System.out.println("Cancellation successful: "
         + cancellationResult);
-
-System.out.println("Reservation Status: "
-        + databaseHandler.getReservations()
-                .get(0).getStatus());
 
 System.out.println("Trip Status: " + trip.getStatus());
         // Display and save reservation details
