@@ -31,6 +31,25 @@ public class Main {
         );
 
         databaseHandler.addTrip(trip);
+        
+
+        // Browse Available Trips
+        TripHandler tripHandler = new TripHandler(
+                databaseHandler, notificationHandler);
+
+        System.out.println("\n===== BROWSE AVAILABLE TRIPS =====");
+
+        for (Trip availableTrip : student.browseAvailableTrips(tripHandler)) {
+            System.out.println(availableTrip.getTripDetails());
+        }
+
+        System.out.println("\n===== SELECTED TRIP DETAILS =====");
+
+        Trip selectedTrip = tripHandler.getTripDetails(101);
+
+        if (selectedTrip != null) {
+            System.out.println(selectedTrip.getTripDetails());
+        } 
 
         // Create ReservationHandler
         ReservationHandler reservationHandler =

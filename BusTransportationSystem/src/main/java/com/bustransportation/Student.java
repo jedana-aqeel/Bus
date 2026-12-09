@@ -1,5 +1,7 @@
 
 package com.bustransportation;
+import java.util.List;
+
 
 public class Student {
      private int studentID;
@@ -29,4 +31,8 @@ public class Student {
     public int getTripBalance() {
         return tripBalance;
     }
+    public List<Trip> browseAvailableTrips(TripHandler tripHandler) {
+        return tripHandler.getAvailableTrips();
+    }
 }
+

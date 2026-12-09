@@ -51,6 +51,9 @@ public class Trip {
     public String getTripDetails() {
         return "Trip ID: " + tripID
                 + ", Status: " + status
-                + ", Type: " + tripType;
+                + ", Type: " + tripType
+                + ", Leave Time: " + leaveTime
+                + ", Arrival Time: " + arrivalTime;
+        
     }
 }
