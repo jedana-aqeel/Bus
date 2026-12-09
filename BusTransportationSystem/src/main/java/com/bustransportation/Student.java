@@ -1,6 +1,7 @@
 
 package com.bustransportation;
 import java.util.*;
+
 public class Student {
      private int studentID;
     private String name;
@@ -31,15 +32,5 @@ public class Student {
     }
     public List<Trip> browseAvailableTrips(TripHandler tripHandler) {
         return tripHandler.getAvailableTrips();
-    }
-
-    public void decreaseTripBalance() {
-        if (tripBalance > 0) {
-            tripBalance--;
-        }
-    }
-
-    public void increaseTripBalance() {
-        tripBalance++;
     }
 }
