@@ -1,61 +1,59 @@
 package com.bustransportation;
+
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.*;
 
 public class Bussystem {
 
-    public static void main(String[] args) {
+   public static void main(String[] args) {
 
-        Scanner input = new Scanner(System.in);
+    Scanner input = new Scanner(System.in);
 
-        DatabaseHandler databaseHandler = new DatabaseHandler();
-        NotificationHandler notificationHandler = new NotificationHandler();
+    DatabaseHandler databaseHandler = new DatabaseHandler();
+    NotificationHandler notificationHandler = new NotificationHandler();
 
-        TripHandler tripHandler
-                = new TripHandler(databaseHandler, notificationHandler);
+    TripHandler tripHandler = new TripHandler(databaseHandler, notificationHandler);
 
-        ReservationHandler reservationHandler
-                = new ReservationHandler(databaseHandler, notificationHandler);
+    ReservationHandler reservationHandler = new ReservationHandler(databaseHandler, notificationHandler);
 
-        int userType;
+    int userType;
 
-        do {
-            System.out.println("\n===== BUS TRANSPORTATION MANAGEMENT SYSTEM =====");
-            System.out.println("1. Student");
-            System.out.println("2. Administrator");
-            System.out.println("3. Exit");
-            System.out.print("Choose your role: ");
+    do {
+        System.out.println("\n===== BUS TRANSPORTATION MANAGEMENT SYSTEM =====");
+        System.out.println("1. Student");
+        System.out.println("2. Administrator");
+        System.out.println("3. Exit");
+        System.out.print("Choose your role: ");
 
-            userType = input.nextInt();
-            input.nextLine();
+        userType = input.nextInt();
+        input.nextLine();
 
-            if (userType == 1) {
+        if (userType == 1) {
 
-                studentMenu(input, databaseHandler,
-                        tripHandler, reservationHandler);
+            studentMenu(input, databaseHandler,tripHandler, reservationHandler);
 
-            } else if (userType == 2) {
+        } else if (userType == 2) {
 
-                administratorMenu(input, databaseHandler, tripHandler);
+            administratorMenu(input, databaseHandler, tripHandler);
 
-            } else if (userType == 3) {
+        } else if (userType == 3) {
 
-                System.out.println("Thank you for using the system.");
+            System.out.println("Thank you for using the system.");
 
-            } else {
+        } else {
 
-                System.out.println("Invalid choice. Try again.");
-            }
+            System.out.println("Invalid choice. Try again.");
+        }
 
-        } while (userType != 3);
+    } while (userType != 3);
 
-        input.close();
-    }
-
+    input.close();
+}
     public static void studentMenu(Scanner input,
-            DatabaseHandler databaseHandler,
-            TripHandler tripHandler,
-            ReservationHandler reservationHandler) {
+        DatabaseHandler databaseHandler,
+        TripHandler tripHandler,
+        ReservationHandler reservationHandler) {
 
         System.out.println("\n===== STUDENT INFORMATION =====");
 
@@ -127,89 +125,66 @@ public class Bussystem {
                     break;
 
                 case 3:
-                    System.out.println("\n===== MY ACTIVE RESERVATIONS =====");
+    System.out.println("\n===== MY ACTIVE RESERVATIONS =====");
 
-                    boolean hasReservation = false;
+    boolean hasReservation = false;
 
-                    for (Reservation reservation : databaseHandler.getReservations()) {
+    for (Reservation reservation : databaseHandler.getReservations()) {
 
-                        if (reservation.getStudent().getStudentID() == studentID
-                                && reservation.getStatus().equals("Active")) {
+        if (reservation.getStudent().getStudentID() == studentID
+                && reservation.getStatus().equals("Active")) {
 
-                            hasReservation = true;
+            hasReservation = true;
 
-                            System.out.println("--------------------");
-                            System.out.println("Reservation ID: "
-                                    + reservation.getReservationID());
+            System.out.println("--------------------");
+            System.out.println("Reservation ID: "+ reservation.getReservationID());
 
-                            System.out.println("Trip ID: "
-                                    + reservation.getTrip().getTripID());
+            System.out.println("Trip ID: "+ reservation.getTrip().getTripID());
 
-                            System.out.println("Trip Type: "
-                                    + reservation.getTrip().getTripType());
-                        }
-                    }
+            System.out.println("Trip Type: "+ reservation.getTrip().getTripType());
+        }
+    }
 
-                    if (!hasReservation) {
-                        System.out.println("You have no active reservations.");
-                    } else {
+    if (!hasReservation) {
+        System.out.println("You have no active reservations.");
+    } else {
 
-                        System.out.print("\nEnter Reservation ID to cancel: ");
-                        int reservationID = input.nextInt();
-                        input.nextLine();
+        System.out.print("\nEnter Reservation ID to cancel: ");
+        int reservationID = input.nextInt();
+        input.nextLine();
 
-                        Reservation selectedReservation
-                                = databaseHandler.findReservationByID(reservationID);
+        Reservation selectedReservation =databaseHandler.findReservationByID(reservationID);
 
-                        if (selectedReservation == null
-                                || selectedReservation.getStudent().getStudentID() != studentID
-                                || !selectedReservation.getStatus().equals("Active")) {
+        if (selectedReservation == null ||selectedReservation.getStudent().getStudentID() != studentID ||!selectedReservation.getStatus().equals("Active")) {
+            System.out.println("Invalid reservation ID.");
 
-                            System.out.println("Invalid reservation ID.");
+        } else {
 
-                        } else {
+            LocalDateTime leaveTime =selectedReservation.getTrip().getLeaveTime();
 
-                            LocalDateTime leaveTime
-                                    = selectedReservation.getTrip().getLeaveTime();
+            long minutesRemaining =java.time.Duration.between(LocalDateTime.now(), leaveTime).toMinutes();
+            long hours = minutesRemaining / 60;
+            long minutes = minutesRemaining % 60;
 
-                            long minutesRemaining
-                                    = java.time.Duration.between(
-                                            LocalDateTime.now(), leaveTime
-                                    ).toMinutes();
+            System.out.println("\nTime remaining before departure: "+ hours + " hours and " + minutes + " minutes.");
 
-                            long hours = minutesRemaining / 60;
-                            long minutes = minutesRemaining % 60;
+            if (minutesRemaining < 120) {
+                System.out.println("Cancellation is not allowed!");
+                System.out.println("You cannot cancel a reservation less than 2 hours before departure.");
 
-                            System.out.println("\nTime remaining before departure: "
-                                    + hours + " hours and " + minutes + " minutes.");
+            } else {
+                boolean cancelled =
+                        reservationHandler.cancelReservation(reservationID, studentID);
 
-                            if (minutesRemaining < 120) {
-
-                                System.out.println("Cancellation is not allowed!");
-                                System.out.println(
-                                        "You cannot cancel a reservation less than 2 hours before departure."
-                                );
-
-                            } else {
-
-                                boolean cancelled
-                                        = reservationHandler.cancelReservation(
-                                                reservationID, studentID
-                                        );
-
-                                if (cancelled) {
-                                    System.out.println(
-                                            "Reservation cancelled successfully."
-                                    );
-                                } else {
-                                    System.out.println(
-                                            "Could not cancel reservation."
-                                    );
-                                }
-                            }
-                        }
-                    }
-                    break;
+                if (cancelled) {
+                    System.out.println("Reservation cancelled successfully.");
+                } else {
+                    System.out.println("Could not cancel reservation.");
+                }
+            }
+        }
+    }
+    break;
                 case 4:
                     System.out.println("\n===== MY RESERVATIONS =====");
                     boolean found = false;
@@ -244,13 +219,9 @@ public class Bussystem {
     }
 
     // Only the administrator menu allows adding or cancelling trips.
-    public static void administratorMenu(Scanner input,
-            DatabaseHandler databaseHandler,
-            TripHandler tripHandler) {
+    public static void administratorMenu(Scanner input,DatabaseHandler databaseHandler, TripHandler tripHandler) {
 
-        Administrator administrator = new Administrator(
-                1, "Administrator", "admin@example.com"
-        );
+        Administrator administrator = new Administrator(1, "Administrator", "admin@example.com");
 
         int choice;
 
@@ -288,15 +259,10 @@ public class Bussystem {
                     int tripDuration = input.nextInt();
                     input.nextLine();
 
-                    LocalDateTime leaveTime
-                            = LocalDateTime.now().plusHours(departureHours);
-                    LocalDateTime arrivalTime
-                            = leaveTime.plusHours(tripDuration);
+                    LocalDateTime leaveTime =LocalDateTime.now().plusHours(departureHours);
+                    LocalDateTime arrivalTime =leaveTime.plusHours(tripDuration);
 
-                    Trip newTrip = new Trip(
-                            tripID, leaveTime, arrivalTime,
-                            tripType, "Available", qrCode
-                    );
+                    Trip newTrip = new Trip(tripID, leaveTime, arrivalTime,tripType, "Available", qrCode);
 
                     databaseHandler.addTrip(newTrip);
                     System.out.println("Trip added successfully.");
@@ -334,8 +300,7 @@ public class Bussystem {
                         int cancelTripID = input.nextInt();
                         input.nextLine();
 
-                        boolean tripCancelled
-                                = administrator.cancelTrip(cancelTripID, tripHandler);
+                        boolean tripCancelled= administrator.cancelTrip(cancelTripID, tripHandler);
 
                         if (tripCancelled) {
                             System.out.println("Trip cancelled successfully.");
@@ -356,4 +321,3 @@ public class Bussystem {
         } while (choice != 4);
     }
 }
-
