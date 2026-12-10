@@ -1,11 +1,7 @@
 
 package com.bustransportation;
-
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class DatabaseHandler {
     private List<Trip> trips = new ArrayList<>();
@@ -63,17 +59,8 @@ public class DatabaseHandler {
         return null;
     }
 
-    public Reservation saveReservation(Student student,
-                                       Trip trip,
-                                       LocalDateTime now) {
-
-        Reservation reservation = new Reservation(
-                nextReservationID++,
-                now,
-                "Active",
-                student,
-                trip
-        );
+    public Reservation saveReservation(Student student,Trip trip,LocalDateTime now) {
+        Reservation reservation = new Reservation(nextReservationID++, now,"Active",student,trip );
 
         reservations.add(reservation);
         registerStudent(trip.getTripID(), student);
@@ -93,7 +80,9 @@ public Reservation findReservationByID(int reservationID) {
     }
     return null;
 }
-
+public List<Trip> fetchAllTrips() {
+    return new ArrayList<>(trips);
+}
 public boolean updateReservationStatus(int reservationID, String status) {
     Reservation reservation = findReservationByID(reservationID);
 
